@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><!-- ポートフォリオ用：検索結果に出さない -->
+<title>女性専用パーソナルジム muku（ムク）｜福岡市・完全個室｜初回体験3,300円</title>
+<meta name="description" content="福岡市中央区の女性専用・完全個室パーソナルジム muku（ムク）。運動初心者の方にも、体力に合わせたトレーニングをご提案します。初回体験（カウンセリング20分＋トレーニング30分）3,300円。公式LINEからご予約いただけます。">
+
+<!-- OGP -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="女性専用パーソナルジム muku">
+<meta property="og:title" content="女性専用パーソナルジム muku（ムク）｜福岡市・完全個室">
+<meta property="og:description" content="運動がはじめてでも、自分のペースで。福岡市の女性専用・完全個室パーソナルジム。初回体験3,300円。">
+<meta property="og:image" content="images/ogp.jpg"><!-- TODO: 公開URL確定後、og:image を絶対URL（https://〜/images/ogp.jpg）に差し替え -->
+<meta property="og:url" content="https://example.com/"><!-- TODO: 公開URL確定後、og:url を実際のURLに差し替え -->
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================
+   カラー・書体はここで一括管理
+========================================= */
+:root{
+  --color-page:      #EAE3D9; /* 画面外側（PC背景） */
+  --color-base:      #F5F1EB; /* ページの地色（ベージュ） */
+  --color-surface:   #FFFFFF; /* カード */
+  --color-pale:      #E3ECF2; /* 交互背景（淡いブルー） */
+  --color-pale-2:    #D3E0EA; /* アイコン背景など */
+  --color-main:      #6E93AE; /* くすみブルー（英字見出し・装飾） */
+  --color-main-dark: #557C99; /* 番号・線 */
+  --color-main-deep: #3E6A8C; /* ボタン・白文字を載せる背景 */
+  --color-text:      #3D3D3D;
+  --color-heading:   #2F4F68;
+  --color-sub:       #6B7075;
+  --color-border:    #DCE3E8;
+  --rgb-main:        110,147,174; /* 背景の柄・影用（--color-mainと同じ色） */
+  --color-line:      #06C755; /* LINEボタン */
+
+  --font-ja: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif; /* 見出し */
+  --font-en: "Cormorant Garamond", "Zen Kaku Gothic New", serif;
+
+  --radius: 18px;
+  --column: 440px;  /* PCで中央に表示するスマホ幅 */
+  --cta-height: 56px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--font-ja);
+  color:var(--color-text);
+  background:var(--color-page);
+  font-size:15px;
+  line-height:1.9;
+  letter-spacing:.05em;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+/* =========================================
+   レイアウト：中央にスマホ幅のカラム
+========================================= */
+.page-bg{
+  position:fixed;inset:0;z-index:-1;overflow:hidden;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255,255,255,.55) 0 120px, transparent 121px),
+    radial-gradient(circle at 88% 78%, rgba(255,255,255,.45) 0 180px, transparent 181px),
+    radial-gradient(circle at 80% 12%, rgba(var(--rgb-main),.18) 0 90px, transparent 91px),
+    radial-gradient(rgba(var(--rgb-main),.22) 1.2px, transparent 1.4px) 0 0/18px 18px,
+    var(--color-page);
+}
+.page-bg__text{
+  position:absolute;left:-2vw;bottom:-3vw;
+  font-family:var(--font-en);font-weight:600;
+  font-size:16vw;line-height:1;letter-spacing:.02em;white-space:nowrap;
+  color:rgba(var(--rgb-main),.14);
+}
+.column{
+  position:relative;
+  width:100%;max-width:var(--column);margin-inline:auto;
+  background:var(--color-base);
+  min-height:100vh;
+  box-shadow:0 0 40px rgba(var(--rgb-main),.18);
+  overflow:hidden;
+}
+.side{display:none}
+
+/* 写真プレースホルダー */
+.photo{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--color-pale-2),var(--color-pale));
+}
+.photo img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
+.photo::after{
+  content:attr(data-label);
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-family:var(--font-en);font-size:13px;color:var(--color-main-dark);opacity:.7;
+}
+
+/* =========================================
+   セクション共通
+========================================= */
+.section{padding:72px 24px}
+.section--pale{background:var(--color-pale)}
+.section-head{text-align:center;margin-bottom:40px}
+.section-en{
+  display:block;
+  font-family:var(--font-en);font-weight:500;
+  font-size:46px;line-height:1.05;letter-spacing:.03em;
+  color:var(--color-main);
+}
+.section-ja{
+  display:block;margin:10px 0 0;
+  font-family:var(--font-serif);font-weight:600;
+  font-size:clamp(17px,4.8vw,19px);line-height:1.6;letter-spacing:.08em;
+  color:var(--color-heading);
+}
+.section-ja__sub{display:inline-block} /* 「｜」の後ろは途中で折り返さず、入りきらない時はまとめて次の行へ */
+.section-lead{margin:20px 0 0;font-size:14px;text-align:center}
+
+/* 白帯の見出し */
+.band{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0}
+.band span{
+  display:inline-block;background:var(--color-surface);
+  color:var(--color-heading);font-family:var(--font-serif);font-weight:600;
+  font-size:clamp(16px,4.4vw,18px);line-height:1.5;letter-spacing:.08em;
+  padding:6px 14px;
+}
+
+/* ボタン */
+.btn-line{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;min-height:var(--cta-height);
+  padding:12px 20px;
+  background:var(--color-line);color:#fff;
+  font-weight:700;font-size:16px;letter-spacing:.06em;text-decoration:none;
+  border-radius:999px;
+  box-shadow:0 6px 16px rgba(6,199,85,.25);
+  transition:transform .2s, box-shadow .2s;
+}
+.btn-line:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(6,199,85,.3)}
+.btn-line svg{width:22px;height:22px;flex-shrink:0}
+.btn-note{display:block;margin-top:10px;font-size:12px;color:var(--color-sub);text-align:center}
+
+/* =========================================
+   ヘッダー・ファーストビュー
+========================================= */
+.header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 20px;background:var(--color-base);
+}
+.logo{text-decoration:none;color:var(--color-heading);line-height:1.2}
+.logo b{display:block;font-family:var(--font-en);font-weight:600;font-size:30px;letter-spacing:.1em;color:var(--color-main-dark)}
+.logo small{display:block;font-size:12px;letter-spacing:.1em;color:var(--color-sub)}
+/* ロゴ画像に差し替える場合：<img src="images/logo.svg" alt="muku" width="120" height="40"> */
+.header__btn{
+  font-size:13px;font-weight:700;text-decoration:none;
+  background:var(--color-line);color:#fff;
+  padding:8px 18px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;gap:6px;
+}
+
+.hero{padding:6px 20px 0;background:var(--color-base)}
+.hero__arch{
+  position:relative;overflow:hidden;
+  aspect-ratio:4/3; /* スマホでも予約ボタンが1画面目に入る高さ */
+  border-radius:var(--radius); /* 四角（角だけ少し丸く） */
+}
+.hero__arch .photo{position:absolute;inset:0}
+.hero__arch::after{ /* 文字を読みやすくする下側の影 */
+  content:"";position:absolute;inset:auto 0 0 0;height:78%;z-index:2;
+  background:linear-gradient(to top, rgba(32,52,70,.78), rgba(32,52,70,0));
+}
+.hero__overlay{position:absolute;z-index:3;left:18px;right:18px;bottom:14px;color:#fff}
+.hero__area{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.95}
+.hero__copy{
+  margin:0 0 8px;
+  font-family:var(--font-serif);font-weight:600;
+  font-size:clamp(20px,5.8vw,26px);line-height:1.5;letter-spacing:.08em;
+  text-shadow:0 1px 12px rgba(32,52,70,.35);
+}
+.hero__tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.hero__tags li{
+  font-size:12px;font-weight:700;letter-spacing:.06em;
+  background:rgba(255,255,255,.92);color:var(--color-main-deep);
+  padding:3px 12px;border-radius:999px;
+}
+.hero__offer{padding:12px 24px 36px;text-align:center;background:var(--color-base)}
+.hero__lead{margin:0 0 10px;font-size:13px;font-weight:500;line-height:1.7;color:var(--color-heading)}
+.offer-box{
+  display:flex;align-items:center;justify-content:center;gap:4px 14px;flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.offer-box__tag{
+  font-size:13px;font-weight:700;color:#fff;background:var(--color-main-deep);
+  padding:4px 12px;border-radius:999px;
+}
+.offer-box__price{font-family:var(--font-en);font-weight:600;font-size:46px;line-height:1;color:var(--color-heading)}
+.offer-box__price small{font-family:var(--font-ja);font-size:14px;margin-left:2px}
+.offer-box__detail{width:100%;font-size:12px;color:var(--color-sub)}
+
+/* =========================================
+   about（コンセプト）：水色背景＋白帯
+========================================= */
+.about{
+  background:
+    radial-gradient(rgba(255,255,255,.18) 1.2px, transparent 1.4px) 0 0/14px 14px,
+    var(--color-main-deep);
+  color:#fff;padding:72px 24px;
+}
+.about .section-en,.about .section-ja{color:#fff;text-align:left}
+.about .band{margin-top:0}
+.about .section-head{text-align:left;margin-bottom:28px}
+.about .band{margin-bottom:28px}
+.about p{margin:0;font-size:14px;line-height:2.1}
+.about__figure{margin:28px 0 0}
+.about__photo{aspect-ratio:4/3;border-radius:var(--radius)}
+.about__figure figcaption{margin-top:12px;font-size:13px;line-height:1.8;color:#fff;opacity:.95}
+
+/* =========================================
+   worries
+========================================= */
+.worries{display:grid;gap:12px;padding:0;margin:0;list-style:none}
+.worries li{
+  display:flex;gap:12px;align-items:flex-start;
+  background:var(--color-surface);
+  padding:16px 18px;border-radius:var(--radius);font-size:14px;
+}
+.worries li::before{
+  content:"";flex-shrink:0;margin-top:5px;
+  width:18px;height:18px;border-radius:50%;
+  background:var(--color-main) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat;
+}
+.worries-answer{
+  text-align:center;margin:40px 0 0;
+  font-family:var(--font-serif);font-size:19px;font-weight:600;line-height:1.8;color:var(--color-heading);
+}
+.worries-answer::before{
+  content:"";display:block;width:0;height:0;margin:0 auto 20px;
+  border-left:14px solid transparent;border-right:14px solid transparent;border-top:14px solid var(--color-main);
+}
+
+/* =========================================
+   feature（丸写真つきの特長リスト）
+========================================= */
+.features{list-style:none;margin:0;padding:0}
+.feature{display:grid;grid-template-columns:76px 1fr;gap:6px 16px;padding:24px 0;border-bottom:1px solid var(--color-border)}
+.feature:first-child{padding-top:0}
+.feature:last-child{border-bottom:none;padding-bottom:0}
+.feature__thumb{grid-row:span 2;width:76px;height:76px;border-radius:50%;box-shadow:0 0 0 4px var(--color-surface)}
+.feature__title{
+  margin:4px 0 0;display:flex;align-items:baseline;gap:10px;
+  font-family:var(--font-serif);font-size:clamp(15px,4.1vw,17px);font-weight:600;line-height:1.5;color:var(--color-heading);
+}
+.feature__num{font-family:var(--font-en);font-size:22px;font-weight:600;color:var(--color-main);line-height:1}
+.feature p{margin:0;font-size:13px;line-height:1.9}
+
+/* =========================================
+   途中のCTA
+========================================= */
+.mid-cta{padding:0 24px 72px;background:var(--color-base)}
+.mid-cta__box{
+  background:var(--color-surface);border-radius:var(--radius);
+  border:1px solid var(--color-border);padding:28px 22px;text-align:center;
+}
+.mid-cta__title{margin:0 0 6px;font-family:var(--font-serif);font-size:18px;font-weight:600;line-height:1.6;color:var(--color-heading)}
+.mid-cta__price{margin:0 0 18px;font-size:13px;color:var(--color-sub)}
+.mid-cta__price b{font-family:var(--font-en);font-size:30px;font-weight:600;color:var(--color-heading);margin:0 2px}
+
+/* =========================================
+   space（空間紹介）
+========================================= */
+.space{position:relative;background:var(--color-pale);padding:72px 0}
+.space .section-head{padding:0 24px}
+.space__photo{aspect-ratio:4/3;margin:0 0 0 24px;border-radius:var(--radius) 0 0 var(--radius)}
+.space__body{
+  position:relative;z-index:2;margin:-48px 24px 0 0;
+  background:var(--color-surface);border-radius:0 var(--radius) var(--radius) 0;
+  padding:28px 24px;
+}
+.space__title{margin:0 0 12px;font-family:var(--font-serif);font-size:18px;font-weight:600;line-height:1.7;color:var(--color-heading)}
+.space__body p{margin:0;font-size:14px}
+
+/* =========================================
+   goal（なりたい自分アイコン）
+========================================= */
+.goals{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 12px;padding:0;margin:0;list-style:none}
+.goals li{text-align:center;font-size:12px;font-weight:700;line-height:1.6;color:var(--color-heading)}
+.goals__icon{
+  width:84px;height:84px;margin:0 auto 10px;border-radius:28px;
+  background:var(--color-pale-2);display:grid;place-items:center;
+}
+.goals__icon svg{width:46px;height:46px;stroke:var(--color-main-dark);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.goals-note{margin:32px 0 0;font-size:14px;text-align:center}
+
+/* =========================================
+   flow
+========================================= */
+.flow{list-style:none;padding:0;margin:0;counter-reset:step}
+.flow__item{position:relative;padding:0 0 32px 64px;counter-increment:step}
+.flow__item::before{
+  content:"0" counter(step);
+  position:absolute;left:0;top:0;
+  width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+  background:var(--color-main-deep);color:#fff;
+  font-family:var(--font-en);font-weight:600;font-size:22px;
+}
+.flow__item:not(:last-child)::after{
+  content:"";position:absolute;left:24px;top:56px;bottom:6px;
+  border-left:1.5px dashed var(--color-main);
+}
+.flow__item:last-child{padding-bottom:0}
+.flow__title{font-family:var(--font-serif);font-size:17px;font-weight:600;margin:10px 0 4px;color:var(--color-heading)}
+.flow__time{
+  font-size:12px;color:var(--color-main-deep);background:var(--color-surface);
+  border:1px solid var(--color-main);padding:1px 10px;border-radius:999px;margin-left:6px;vertical-align:middle;
+}
+.flow__item p{margin:0;font-size:13px}
+
+/* =========================================
+   price
+========================================= */
+.plan{
+  border-radius:var(--radius);overflow:hidden;
+  border:1.5px solid var(--color-main-deep);background:var(--color-surface);
+  margin-bottom:20px;
+}
+.plan__name{
+  margin:0;padding:10px 16px;text-align:center;
+  background:var(--color-main-deep);color:#fff;font-size:15px;font-weight:700;letter-spacing:.1em;
+}
+.plan__body{padding:22px 20px;text-align:center}
+.plan__price{margin:0;font-family:var(--font-en);font-weight:600;font-size:50px;line-height:1.2;color:var(--color-heading)}
+.plan__price small{font-family:var(--font-ja);font-size:14px;font-weight:500}
+.plan__tax{font-size:12px!important;color:var(--color-sub)}
+.plan__sub{margin:4px 0 0;font-size:13px;color:var(--color-sub)}
+.plan__tags{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.plan__tags span{
+  width:76px;height:76px;border-radius:50%;display:grid;place-items:center;
+  background:var(--color-pale);color:var(--color-main-deep);
+  font-size:12px;font-weight:700;line-height:1.4;text-align:center;
+}
+.plan--sub{border-color:var(--color-border)}
+.plan--sub .plan__name{background:var(--color-pale-2);color:var(--color-main-deep)}
+.plan--sub .plan__price{font-size:32px}
+.price-notes{font-size:12px;color:var(--color-sub)}
+.price-notes p{margin:0;padding-left:1em;text-indent:-1em}
+
+/* =========================================
+   trainer（message）
+========================================= */
+.trainer__lead{font-family:var(--font-serif);font-size:19px;font-weight:600;line-height:1.7;color:var(--color-heading);margin:0 0 28px;text-align:center}
+.trainers{display:grid;gap:20px}
+.trainer-card{background:var(--color-surface);border-radius:var(--radius);padding:28px 22px 24px}
+.trainer-card__head{text-align:center;margin-bottom:18px}
+.trainer-card__photo{width:180px;height:180px;margin:0 auto 16px;border-radius:50%;box-shadow:0 0 0 6px var(--color-pale)}
+.trainer-card__role{margin:0;font-size:12px;font-weight:700;color:var(--color-main-deep);letter-spacing:.06em}
+.trainer-card__name{margin:2px 0 0;font-family:var(--font-serif);font-size:18px;font-weight:600;color:var(--color-heading)}
+.trainer-card__message{margin:0 0 14px;font-size:14px}
+.trainer-card__profile{margin:0;padding-top:12px;border-top:1px dashed var(--color-border);font-size:13px;color:var(--color-text)}
+.trainer-card__profile b{display:block;font-size:12px;color:var(--color-main-deep)}
+
+/* =========================================
+   FAQ
+========================================= */
+.faq{display:grid;gap:12px}
+.faq__item{background:var(--color-surface);border-radius:var(--radius);border:1px solid var(--color-border);overflow:hidden}
+.faq__q{
+  width:100%;display:flex;gap:12px;align-items:flex-start;
+  min-height:56px;padding:16px 48px 16px 18px;position:relative;
+  background:none;border:none;text-align:left;cursor:pointer;
+  font:inherit;font-size:14px;font-weight:700;color:var(--color-heading);line-height:1.7;
+}
+.faq__q::before,.faq__a-inner::before{
+  font-family:var(--font-en);font-weight:600;font-size:24px;line-height:1;flex-shrink:0;
+}
+.faq__q::before{content:"Q";color:var(--color-main)}
+.faq__icon{position:absolute;right:18px;top:50%;width:14px;height:14px;transform:translateY(-50%)}
+.faq__icon::before,.faq__icon::after{
+  content:"";position:absolute;left:0;top:50%;width:100%;height:2px;border-radius:2px;background:var(--color-main);
+  transition:transform .3s;
+}
+.faq__icon::after{transform:rotate(90deg)}
+.faq__q[aria-expanded="true"] .faq__icon::after{transform:rotate(0)}
+.faq__a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.faq__a.is-open{grid-template-rows:1fr}
+.faq__a > div{overflow:hidden}
+.faq__a-inner{display:flex;gap:12px;padding:0 18px 18px;font-size:13px}
+.faq__a-inner::before{content:"A";color:var(--color-main-deep)}
+.faq__a-inner p{margin:0}
+
+/* =========================================
+   access
+========================================= */
+.access__photo{aspect-ratio:3/2;border-radius:var(--radius);margin-bottom:24px}
+.access__list{margin:0;display:grid;grid-template-columns:auto 1fr;font-size:13px}
+.access__list dt,.access__list dd{padding:12px 0;border-bottom:1px solid var(--color-border);margin:0}
+.access__list dt{font-weight:700;padding-right:20px;white-space:nowrap;color:var(--color-main-deep)}
+.access__map{
+  margin-top:20px;border-radius:var(--radius);
+  background:var(--color-pale);padding:20px 22px;font-size:13px;line-height:1.9;color:var(--color-text);
+}
+.access__map p{margin:0}
+
+/* =========================================
+   最後のCTA
+========================================= */
+.final-cta{
+  background:
+    radial-gradient(rgba(255,255,255,.18) 1.2px, transparent 1.4px) 0 0/14px 14px,
+    var(--color-main-deep);
+  color:#fff;padding:72px 24px;text-align:center;
+}
+.final-cta .section-en,.final-cta .section-ja{color:#fff}
+.final-cta .band{align-items:center;margin:24px 0}
+.final-cta__price{
+  background:var(--color-surface);color:var(--color-text);
+  border-radius:var(--radius);padding:18px 20px;margin-bottom:24px;
+}
+.final-cta__price span{display:block;font-size:12px;color:var(--color-sub)}
+.final-cta__price strong{font-family:var(--font-en);font-weight:600;font-size:44px;line-height:1.3;color:var(--color-heading)}
+.final-cta__price strong small{font-family:var(--font-ja);font-size:14px}
+.final-cta .btn-note{color:#fff;opacity:.9}
+
+/* =========================================
+   フッター
+========================================= */
+.footer{text-align:center;padding:36px 24px calc(36px + var(--cta-height) + 24px);background:var(--color-page)}
+.footer small{display:block;margin-top:10px;font-size:12px;color:var(--color-sub)}
+/* 数字の高さをそろえる（Cormorant Garamondは標準だと数字が上下にずれるため） */
+.offer-box__price,.plan__price,.mid-cta__price b,.side-card__price,.final-cta__price strong,.feature__num,.flow__item::before{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.portfolio-note{margin:16px auto 0;max-width:30em;font-size:12px;line-height:1.7;color:var(--color-sub)}
+
+/* =========================================
+   スマホ下部固定CTA（カラム幅に合わせる）
+========================================= */
+.fixed-cta{
+  position:fixed;bottom:0;left:50%;z-index:50;
+  width:100%;max-width:var(--column);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(245,241,235,.95);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-top:1px solid var(--color-border);
+  transform:translate(-50%,110%);transition:transform .35s ease;
+}
+.fixed-cta.is-visible{transform:translate(-50%,0)}
+.fixed-cta .btn-line{min-height:52px;font-size:15px}
+
+/* =========================================
+   フェードイン
+========================================= */
+.fade{opacity:0;transform:translateY(20px);transition:opacity .8s ease, transform .8s ease}
+.fade.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .fade{opacity:1;transform:none;transition:none}
+  .fixed-cta,.faq__a,.faq__icon::after{transition:none}
+}
+
+/* =========================================
+   PC（1100px〜）：左にメニュー、右に予約パネル
+========================================= */
+@media (min-width:1100px){
+  .side{
+    display:flex;flex-direction:column;justify-content:center;
+    position:fixed;top:0;bottom:0;z-index:20;
+    width:calc((100vw - var(--column)) / 2);
+    padding:48px clamp(32px,4vw,72px);
+  }
+  .side--left{left:0;align-items:flex-start}
+  .side--right{right:0;align-items:flex-end}
+
+  .side .logo{margin-bottom:40px}
+  .side .logo b{font-size:40px}
+  .side .logo small{font-size:12px}
+  .side-nav ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .side-nav a{
+    text-decoration:none;font-weight:700;font-size:15px;color:var(--color-heading);
+    display:inline-flex;align-items:center;gap:10px;transition:color .2s;
+  }
+  .side-nav a::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--color-main);transition:transform .2s}
+  .side-nav a:hover{color:var(--color-main-deep)}
+  .side-nav a:hover::before{transform:scale(1.4)}
+
+  .side-card{
+    width:min(100%,280px);
+    background:var(--color-surface);border-radius:var(--radius);
+    padding:24px 22px;text-align:center;
+    box-shadow:0 10px 30px rgba(var(--rgb-main),.18);
+  }
+  .side-card__label{margin:0;font-size:12px;font-weight:700;color:var(--color-main-deep);letter-spacing:.08em}
+  .side-card__price{margin:4px 0;font-family:var(--font-en);font-weight:600;font-size:40px;line-height:1.2;color:var(--color-heading)}
+  .side-card__price small{font-family:var(--font-ja);font-size:14px}
+  .side-card__detail{margin:0 0 16px;font-size:12px;color:var(--color-sub)}
+  .side-card .btn-line{font-size:14px;min-height:52px}
+  .side-info{margin-top:16px;width:min(100%,280px);font-size:12px;color:var(--color-sub);text-align:center}
+
+  .header__btn{display:none}
+  .fixed-cta{display:none}
+  .footer{padding-bottom:36px}
+}
+</style>
+</head>
+<body>
+
+<!-- 背景（PCで見える外側） -->
+<div class="page-bg" aria-hidden="true"><span class="page-bg__text">muku personal gym</span></div>
+
+<!-- PC：左サイド（ロゴ＋メニュー） -->
+<aside class="side side--left">
+  <a href="#top" class="logo"><b>muku</b><small>女性専用パーソナルジム</small></a>
+  <nav class="side-nav" aria-label="ページ内メニュー">
+    <ul>
+      <li><a href="#about">mukuについて</a></li>
+      <li><a href="#trainer">トレーナー紹介</a></li>
+      <li><a href="#feature">選ばれる理由</a></li>
+      <li><a href="#space">空間について</a></li>
+      <li><a href="#flow">初回体験の流れ</a></li>
+      <li><a href="#price">料金</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+      <li><a href="#access">アクセス</a></li>
+    </ul>
+  </nav>
+</aside>
+
+<!-- PC：右サイド（予約パネル） -->
+<aside class="side side--right">
+  <div class="side-card">
+    <p class="side-card__label">初回体験</p>
+    <p class="side-card__price">3,300<small>円（税込）</small></p>
+    <p class="side-card__detail">カウンセリング20分＋トレーニング30分</p>
+    <!-- TODO: 公式LINEのURL（https://lin.ee/xxxxxxx）を本番URLに差し替え（ページ内7か所） -->
+    <a href="https://lin.ee/xxxxxxx" class="btn-line" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-5.9 1.4-1.6 2-3.2 2-4.9C22 6.6 17.5 3 12 3z"/></svg>
+      公式LINEで予約
+    </a>
+  </div>
+  <p class="side-info">福岡市中央区｜完全予約制<br>店舗前に駐車場3台</p>
+</aside>
+
+<!-- 中央カラム -->
+<div class="column">
+
+<header class="header">
+  <a href="#top" class="logo" aria-label="女性専用パーソナルジム muku トップへ"><b>muku</b><small>女性専用パーソナルジム</small></a>
+  <!-- TODO: 公式LINEのURLを差し替え -->
+  <a href="https://lin.ee/xxxxxxx" class="header__btn" target="_blank" rel="noopener">LINEで予約</a>
+</header>
+
+<main>
+<!-- =========================================
+     1. ファーストビュー
+========================================= -->
+<section class="hero" id="top">
+  <div class="hero__arch">
+    <div class="photo" data-label="hero.jpg">
+      <img src="images/hero.jpg" alt="トレーナーがそばで声をかけながら、軽いダンベルでトレーニングする女性" width="880" height="660" fetchpriority="high" onerror="this.style.display='none'">
+    </div>
+    <div class="hero__overlay">
+      <p class="hero__area">福岡市｜女性専用・完全個室パーソナルジム</p>
+      <h1 class="hero__copy">運動がはじめてでも、<br>自分のペースで<br>はじめられる場所。</h1>
+      <ul class="hero__tags">
+        <li>完全個室</li><li>女性専用</li><li>初心者歓迎</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<div class="hero__offer">
+  <p class="hero__lead">あなたの体力に合わせて、<br>トレーナーが一から一緒に考えます</p>
+  <div class="offer-box">
+    <span class="offer-box__tag">初回体験</span>
+    <span class="offer-box__price">3,300<small>円（税込）</small></span>
+    <span class="offer-box__detail">カウンセリング20分＋トレーニング30分</span>
+  </div>
+  <!-- TODO: 公式LINEのURLを差し替え -->
+  <a href="https://lin.ee/xxxxxxx" class="btn-line" id="heroCta" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-5.9 1.4-1.6 2-3.2 2-4.9C22 6.6 17.5 3 12 3z"/></svg>
+    公式LINEで初回体験を予約
+  </a>
+  <span class="btn-note">所要約50分｜LINEで希望日時を送るだけ</span>
+</div>
+
+<!-- =========================================
+     2. お悩み
+========================================= -->
+<section class="section section--pale" id="worries">
+  <div class="section-head fade">
+    <span class="section-en">worries</span>
+    <h2 class="section-ja">こんなお悩みはありませんか？</h2>
+  </div>
+  <ul class="worries">
+    <li class="fade">運動を始めたいけれど、何から手をつければいいかわからない</li>
+    <li class="fade">ジムに入会しても、通い続けられるか自信がない</li>
+    <li class="fade">体力に自信がなく、トレーニングについていけるか不安</li>
+    <li class="fade">大きなジムは人の目が気になって、なんとなく行きづらい</li>
+  </ul>
+  <p class="worries-answer fade">その不安、まずはそのまま<br>聞かせてください。</p>
+</section>
+
+<!-- =========================================
+     about（コンセプト）
+========================================= -->
+<section class="about" id="about">
+  <div class="section-head fade">
+    <span class="section-en">about</span>
+    <h2 class="section-ja">mukuについて｜<span class="section-ja__sub">運動初心者のための個室ジム</span></h2>
+  </div>
+  <p class="band fade">
+    <span>運動が苦手な方も、</span>
+    <span>続けられるか不安な方も。</span>
+    <span>無理なく続けられる場所。</span>
+  </p>
+  <p class="fade">mukuは、福岡市中央区にある女性専用・完全予約制の個室パーソナルジムです。運動をはじめたいけれど何から始めればいいかわからない方に、今の体力に合わせたトレーニングをご提案しています。</p>
+  <figure class="about__figure fade">
+    <div class="about__photo photo" data-label="smith.jpg">
+      <img src="images/smith.jpg" alt="トレーナーがそばで声をかけながら、スミスマシンでスクワットをする女性" width="880" height="660" loading="lazy" onerror="this.style.display='none'">
+    </div>
+    <figcaption>器具の設定や重さの調整は、トレーナーがすべて行います。初めての方も安心してお越しください</figcaption>
+  </figure>
+</section>
+
+<!-- =========================================
+     6. トレーナー紹介
+========================================= -->
+<section class="section" id="trainer">
+  <div class="section-head fade">
+    <span class="section-en">message</span>
+    <h2 class="section-ja">トレーナー紹介｜<span class="section-ja__sub">オーナーが毎回担当します</span></h2>
+  </div>
+  <p class="trainer__lead fade">「続けられるかな」という<br>気持ちごと、受けとめます。</p>
+  <div class="trainers">
+    <article class="trainer-card fade">
+      <div class="trainer-card__head">
+        <div class="trainer-card__photo photo" data-label="trainer.jpg">
+          <img src="images/trainer.jpg" alt="mukuのオーナートレーナー 佐藤 美咲" width="640" height="640" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div>
+          <p class="trainer-card__role">オーナートレーナー</p>
+          <p class="trainer-card__name">佐藤 美咲</p>
+        </div>
+      </div>
+      <p class="trainer-card__message">「運動が苦手」「続くか不安」という気持ちは、はじめる前なら誰にでもあるものです。一人ひとりの体力や生活リズムに合わせて、無理なく続けられる方法を一緒に探していきます。まずは気軽に、お話ししに来てくださいね。</p>
+      <p class="trainer-card__profile"><b>大切にしていること</b>「きつい」より「これならできる」を。その日の体調や気持ちを聞きながら、できたことを一つずつ一緒に増やしていきます。</p>
+    </article>
+  </div>
+</section>
+
+<!-- =========================================
+     3. 選ばれる理由
+========================================= -->
+<section class="section section--pale" id="feature">
+  <div class="section-head fade">
+    <span class="section-en">feature</span>
+    <h2 class="section-ja">mukuが選ばれる3つの理由</h2>
+  </div>
+  <ul class="features">
+    <li class="feature fade">
+      <div class="feature__thumb photo" data-label="01">
+        <img src="images/studio.jpg" alt="ほかの利用者と顔を合わせない、完全個室のトレーニングルーム" width="240" height="240" loading="lazy" onerror="this.style.display='none'">
+      </div>
+      <h3 class="feature__title"><span class="feature__num">01</span>女性専用・完全個室</h3>
+      <p>完全予約制の個室なので、ほかの方の目を気にせずトレーニングに集中できます。はじめての方も安心してお越しください。</p>
+    </li>
+    <li class="feature fade">
+      <div class="feature__thumb photo" data-label="02">
+        <img src="images/training.jpg" alt="トレーナーがそばでフォームを確認しながら行うトレーニングの様子" width="240" height="240" loading="lazy" onerror="this.style.display='none'">
+      </div>
+      <h3 class="feature__title"><span class="feature__num">02</span>初心者に合わせたご提案</h3>
+      <p>運動経験や今の体力をうかがったうえで、無理のないトレーニングをご提案。「できること」から一つずつ進めていきます。</p>
+    </li>
+    <li class="feature fade">
+      <div class="feature__thumb photo" data-label="03">
+        <img src="images/counseling.jpg" alt="トレーナーとのカウンセリングの様子" width="240" height="240" loading="lazy" onerror="this.style.display='none'">
+      </div>
+      <h3 class="feature__title"><span class="feature__num">03</span>毎回同じトレーナーが担当</h3>
+      <p>担当トレーナーが毎回つくので、体調や気持ちの変化も伝えやすく、その日の状態に合わせて内容を調整できます。</p>
+    </li>
+  </ul>
+</section>
+
+<!-- =========================================
+     途中のCTA
+========================================= -->
+<div class="mid-cta">
+  <div class="mid-cta__box fade">
+    <p class="mid-cta__title">まずは体験で、<br>雰囲気を確かめてみませんか？</p>
+    <p class="mid-cta__price">初回体験<b>3,300</b>円（税込）<br>カウンセリング20分＋トレーニング30分</p>
+    <!-- TODO: 公式LINEのURLを差し替え -->
+    <a href="https://lin.ee/xxxxxxx" class="btn-line" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-5.9 1.4-1.6 2-3.2 2-4.9C22 6.6 17.5 3 12 3z"/></svg>
+      公式LINEで初回体験を予約
+    </a>
+  </div>
+</div>
+
+<!-- =========================================
+     space（空間紹介）
+========================================= -->
+<section class="space" id="space">
+  <div class="section-head fade">
+    <span class="section-en">space</span>
+    <h2 class="section-ja">空間について｜<span class="section-ja__sub">トレーナーと二人だけの個室</span></h2>
+  </div>
+  <div class="space__photo photo fade" data-label="space.jpg">
+    <img src="images/space.jpg" alt="やわらかな自然光が入る、mukuの落ち着いた個室スペース" width="880" height="660" loading="lazy" onerror="this.style.display='none'">
+  </div>
+  <div class="space__body fade">
+    <h3 class="space__title">自分のからだと<br>静かに向き合える個室</h3>
+    <p>人の目や音を気にせず過ごせる、完全個室の空間です。トレーニングのあいだは、あなたとトレーナーの二人だけ。はじめての方も、肩の力を抜いてお越しください。</p>
+  </div>
+</section>
+
+<!-- =========================================
+     4. 初回体験の流れ
+========================================= -->
+<section class="section" id="flow">
+  <div class="section-head fade">
+    <span class="section-en">flow</span>
+    <h2 class="section-ja">初回体験の流れ｜<span class="section-ja__sub">予約から相談まで4ステップ</span></h2>
+  </div>
+  <ol class="flow">
+    <li class="flow__item fade">
+      <h3 class="flow__title">公式LINEでご予約</h3>
+      <p>友だち追加のうえ、ご希望の日時をメッセージでお送りください。予約前のご相談も歓迎です。</p>
+    </li>
+    <li class="flow__item fade">
+      <h3 class="flow__title">カウンセリング<span class="flow__time">20分</span></h3>
+      <p>運動経験や体のお悩み、なりたいイメージなどをゆっくりうかがいます。</p>
+    </li>
+    <li class="flow__item fade">
+      <h3 class="flow__title">トレーニング<span class="flow__time">30分</span></h3>
+      <p>カウンセリングをもとに、今の体力に合わせたトレーニングを体験していただきます。</p>
+    </li>
+    <li class="flow__item fade">
+      <h3 class="flow__title">今後のご相談</h3>
+      <p>体験の感想をうかがいながら、今後の通い方について一緒に考えます。</p>
+    </li>
+  </ol>
+</section>
+
+<!-- =========================================
+     こんな方におすすめ
+========================================= -->
+<section class="section section--pale" id="goal">
+  <div class="section-head fade">
+    <span class="section-en">for you</span>
+    <h2 class="section-ja">こんな方におすすめです</h2>
+  </div>
+  <ul class="goals fade">
+    <li>
+      <span class="goals__icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="9" r="4"/><path d="M24 14v14M24 18l-9 5M24 18l9 5M24 28l-6 12M24 28l6 12"/></svg>
+      </span>運動習慣を<br>つけたい
+    </li>
+    <li>
+      <span class="goals__icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="8" r="4"/><path d="M24 13v26M17 18h14M19 40h10"/><path d="M35 12v28" stroke-dasharray="2 3"/></svg>
+      </span>姿勢を<br>意識したい
+    </li>
+    <li>
+      <span class="goals__icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M8 34l8-8 7 5 9-11 8 6"/><path d="M34 14h6v6"/><path d="M8 40h32"/></svg>
+      </span>体力を<br>つけたい
+    </li>
+    <li>
+      <span class="goals__icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M24 38s-13-8-13-17a7 7 0 0 1 13-4 7 7 0 0 1 13 4c0 9-13 17-13 17z"/></svg>
+      </span>体を動かして<br>リフレッシュ
+    </li>
+    <li>
+      <span class="goals__icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><rect x="9" y="11" width="30" height="28" rx="4"/><path d="M9 19h30M17 7v8M31 7v8M17 28l5 5 9-9"/></svg>
+      </span>自分のペースで<br>続けたい
+    </li>
+    <li>
+      <span class="goals__icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="8"/><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11 11l3.5 3.5M33.5 33.5L37 37M11 37l3.5-3.5M33.5 14.5L37 11"/></svg>
+      </span>すこやかに<br>過ごしたい
+    </li>
+  </ul>
+  <p class="goals-note fade">目的も体力も人それぞれ。<br>カウンセリングで一緒に考えていきましょう。</p>
+</section>
+
+<!-- =========================================
+     5. 料金
+========================================= -->
+<section class="section" id="price">
+  <div class="section-head fade">
+    <span class="section-en">price</span>
+    <h2 class="section-ja">料金｜<span class="section-ja__sub">体験3,300円、月4回26,400円</span></h2>
+  </div>
+
+  <div class="plan fade">
+    <h3 class="plan__name">初回体験</h3>
+    <div class="plan__body">
+      <p class="plan__price">3,300<small>円</small><small class="plan__tax">（税込）</small></p>
+      <p class="plan__sub">カウンセリング20分＋トレーニング30分</p>
+    </div>
+  </div>
+
+  <div class="plan fade">
+    <h3 class="plan__name">月4回コース</h3>
+    <div class="plan__body">
+      <p class="plan__price">26,400<small>円／月</small><small class="plan__tax">（税込）</small></p>
+      <p class="plan__sub">1回50分・1回あたり6,600円（税込）</p>
+      <div class="plan__tags">
+        <span>人目<br>なし</span>
+        <span>待ち時間<br>なし</span>
+        <span>毎回<br>同じ担当</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="plan plan--sub fade">
+    <h3 class="plan__name">入会金</h3>
+    <div class="plan__body">
+      <p class="plan__price">11,000<small>円</small><small class="plan__tax">（税込）</small></p>
+    </div>
+  </div>
+
+  <div class="price-notes fade">
+    <p>※表示価格はすべて税込です。</p>
+    <p>※お支払い方法：現金、クレジットカード、PayPay（初回体験は当日のお支払いです）</p>
+  </div>
+</section>
+
+<!-- =========================================
+     料金の直後のCTA
+========================================= -->
+<div class="mid-cta" id="priceCta">
+  <div class="mid-cta__box fade">
+    <p class="mid-cta__title">この内容で体験してみる</p>
+    <p class="mid-cta__price">初回体験<b>3,300</b>円（税込）｜所要約50分</p>
+    <!-- TODO: 公式LINEのURLを差し替え -->
+    <a href="https://lin.ee/xxxxxxx" class="btn-line" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-5.9 1.4-1.6 2-3.2 2-4.9C22 6.6 17.5 3 12 3z"/></svg>
+      公式LINEで初回体験を予約
+    </a>
+  </div>
+</div>
+
+<!-- =========================================
+     7. よくある質問
+========================================= -->
+<section class="section section--pale" id="faq">
+  <div class="section-head fade">
+    <span class="section-en">Q&amp;A</span>
+    <h2 class="section-ja">よくある質問｜<span class="section-ja__sub">料金・持ち物・予約のこと</span></h2>
+  </div>
+  <div class="faq">
+    <div class="faq__item fade">
+      <button class="faq__q" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">
+        料金はいくらですか？<span class="faq__icon" aria-hidden="true"></span>
+      </button>
+      <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div>
+        <div class="faq__a-inner"><p>初回体験は3,300円（税込）です。ご入会後は月4回（1回50分）で26,400円（税込）、1回あたり6,600円になります。別途、入会金11,000円（税込）がかかります。</p></div>
+      </div></div>
+    </div>
+    <div class="faq__item fade">
+      <button class="faq__q" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
+        運動が苦手でも大丈夫ですか？<span class="faq__icon" aria-hidden="true"></span>
+      </button>
+      <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div>
+        <div class="faq__a-inner"><p>はい、大丈夫です。mukuは運動初心者の方に向けて、その方の体力に合わせたトレーニングをご提案しています。最初のカウンセリングで、運動経験や不安なことをゆっくりうかがいます。</p></div>
+      </div></div>
+    </div>
+    <div class="faq__item fade">
+      <button class="faq__q" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
+        体験の日は何を持っていけばいいですか？<span class="faq__icon" aria-hidden="true"></span>
+      </button>
+      <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div>
+        <div class="faq__a-inner"><p>タオルと飲み物だけお持ちください。ウェアとシューズは無料でお貸ししています。</p></div>
+      </div></div>
+    </div>
+    <div class="faq__item fade">
+      <button class="faq__q" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
+        車で行っても大丈夫ですか？<span class="faq__icon" aria-hidden="true"></span>
+      </button>
+      <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div>
+        <div class="faq__a-inner"><p>はい、店舗前に3台分の駐車場がございます。</p></div>
+      </div></div>
+    </div>
+    <div class="faq__item fade">
+      <button class="faq__q" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">
+        予約はどうすればいいですか？<span class="faq__icon" aria-hidden="true"></span>
+      </button>
+      <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div>
+        <div class="faq__a-inner"><p>公式LINEを友だち追加し、ご希望の日時をメッセージでお送りください。完全予約制のため、ご予約のうえお越しください。日時の変更は、前日までに公式LINEでご連絡いただければ承ります。</p></div>
+      </div></div>
+    </div>
+    <div class="faq__item fade">
+      <button class="faq__q" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">
+        体験後にその場で入会しないといけませんか？<span class="faq__icon" aria-hidden="true"></span>
+      </button>
+      <div class="faq__a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div>
+        <div class="faq__a-inner"><p>その場で決める必要はありません。ご自宅でゆっくりご検討ください。</p></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================
+     8. アクセス
+========================================= -->
+<section class="section" id="access">
+  <div class="section-head fade">
+    <span class="section-en">access</span>
+    <h2 class="section-ja">アクセス｜<span class="section-ja__sub">福岡市中央区・駐車場3台</span></h2>
+  </div>
+  <div class="access__photo photo fade" data-label="exterior.jpg">
+    <img src="images/exterior.jpg" alt="mukuの外観と店舗前の駐車場" width="880" height="587" loading="lazy" onerror="this.style.display='none'">
+  </div>
+  <dl class="access__list fade">
+    <dt>店舗名</dt><dd>女性専用パーソナルジム muku（ムク）</dd>
+    <!-- TODO: 住所の番地は非公開設定。公開する場合はここに追記 -->
+    <dt>住所</dt><dd>福岡市中央区<br>（詳しい住所は、ご予約確定後に公式LINEでご案内します）</dd>
+    <dt>営業時間</dt><dd>9:00〜21:00（最終受付20:00）</dd>
+    <dt>定休日</dt><dd>日曜日</dd>
+    <dt>駐車場</dt><dd>店舗前に3台分</dd>
+    <dt>ご予約</dt><dd>完全予約制（公式LINEより）</dd>
+  </dl>
+  <!-- TODO: Googleマップの埋め込み（iframe）。住所を公開する場合は、この案内文の代わりに設置 -->
+  <div class="access__map fade">
+    <p>福岡市中央区にある、完全予約制の個室ジムです。詳しい住所と道順は、ご予約確定後に公式LINEでご案内します。</p>
+    <p>お車の方は、店舗前の駐車場（3台分）をご利用ください。</p>
+  </div>
+</section>
+
+<!-- =========================================
+     9. 最後のCTA
+========================================= -->
+<section class="final-cta" id="contact">
+  <div class="fade">
+    <span class="section-en">trial</span>
+    <h2 class="section-ja">初回体験のご案内｜<span class="section-ja__sub">約50分・3,300円（税込）</span></h2>
+    <p class="band">
+      <span>まずは、話してみることから。</span>
+    </p>
+    <div class="final-cta__price">
+      <span>カウンセリング20分＋トレーニング30分</span>
+      <strong>3,300<small>円（税込）</small></strong>
+    </div>
+    <!-- TODO: 公式LINEのURLを差し替え -->
+    <a href="https://lin.ee/xxxxxxx" class="btn-line" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-5.9 1.4-1.6 2-3.2 2-4.9C22 6.6 17.5 3 12 3z"/></svg>
+      公式LINEで初回体験を予約
+    </a>
+    <span class="btn-note">友だち追加後、メッセージで<br>ご希望日時をお送りください</span>
+  </div>
+</section>
+</main>
+
+<!-- =========================================
+     10. フッター
+========================================= -->
+<footer class="footer">
+  <a href="#top" class="logo"><b>muku</b><small>女性専用パーソナルジム</small></a>
+  <small>&copy; 2026 女性専用パーソナルジム muku</small>
+  <p class="portfolio-note">※このページは、架空のクライアント設定で制作したポートフォリオ作品です。実在の店舗・人物とは関係ありません。掲載写真は生成AIによるイメージです。</p>
+</footer>
+
+</div><!-- /.column -->
+
+<!-- スマホ下部固定CTA -->
+<div class="fixed-cta" id="fixedCta" aria-hidden="true">
+  <!-- TODO: 公式LINEのURLを差し替え -->
+  <a href="https://lin.ee/xxxxxxx" class="btn-line" target="_blank" rel="noopener" tabindex="-1">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-5.9 1.4-1.6 2-3.2 2-4.9C22 6.6 17.5 3 12 3z"/></svg>
+    公式LINEで初回体験を予約
+  </a>
+</div>
+
+<script>
+(function(){
+  // FAQアコーディオン
+  document.querySelectorAll('.faq__q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      document.getElementById(btn.getAttribute('aria-controls')).classList.toggle('is-open', !open);
+    });
+  });
+
+  var cta = document.getElementById('fixedCta');
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('.fade').forEach(function(el){ el.classList.add('is-in'); });
+    cta.classList.add('is-visible');
+    return;
+  }
+
+  // スクロール時のフェードイン
+  var fadeObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add('is-in'); fadeObs.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.fade').forEach(function(el){ fadeObs.observe(el); });
+
+  // 固定CTA：ページ内の予約ボタンが1つも見えていない間だけ表示
+  //（ファーストビューのボタンは、全体が見えていないと「見えていない」扱い）
+  var ctaLink = cta.querySelector('a');
+  var heroBtn = document.getElementById('heroCta');
+  var inline = document.querySelectorAll('main .btn-line');
+  var seen = new Map();
+  function update(){
+    var anyVisible = false;
+    seen.forEach(function(v){ if (v) anyVisible = true; });
+    var show = !anyVisible;
+    cta.classList.toggle('is-visible', show);
+    cta.setAttribute('aria-hidden', String(!show));
+    ctaLink.tabIndex = show ? 0 : -1;
+  }
+  var ctaObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      seen.set(e.target, e.target === heroBtn ? e.intersectionRatio >= 0.99 : e.isIntersecting);
+    });
+    update();
+  }, { threshold: [0, 1] });
+  inline.forEach(function(el){ seen.set(el, false); ctaObs.observe(el); });
+})();
+</script>
+</body>
+</html>
